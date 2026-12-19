@@ -1,5 +1,7 @@
 # O que ficou de fora e o que é preciso para produção
 
+🇧🇷 Português · [🇺🇸 English](PRODUCAO.en.md)
+
 A demo prova a experiência do cliente final. Para virar um produto em uso, faltam as peças abaixo.
 
 ## 1. Backend real (obrigatório)
