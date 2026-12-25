@@ -59,7 +59,7 @@ and no dependencies, designed to be shown to prospective clients and adapted to 
 ## Results
 
 - **Live** as a demo in the [Bit & Traço](https://any.bittracos.workers.dev/demos/agendamento/) portfolio.
-- **Lightweight:** the whole site (HTML, CSS, JS, config and images) is about 120 KB uncompressed, with no external fonts or libraries.
+- **Lightweight:** the whole site (HTML, CSS, JS, config and images) is about 180 KB uncompressed, 57 KB of which are the two fonts, hosted in the project itself. No libraries.
 - **WCAG AA contrast verified by script** (`ferramentas/contraste.js`) for text, buttons and field borders, including after changing the colors in `config.json`.
 - **Scheduling rules tested automatically:** no slots in the past, Sunday closed, holiday closed, appointment within opening hours, break respected and taken slot blocked. All 6 screens are captured at 1280, 768 and 375 px with no console errors or warnings.
 - **Keyboard accessible:** "Skip to content" link, calendar navigable with arrows, Home/End and PageUp/PageDown, focus moved to each step's heading, screen reader announcements, 44 px touch targets and support for reduced motion.
@@ -132,7 +132,7 @@ with double-booking protection, real login, payments, email/WhatsApp reminders, 
 |---|---|
 | Business name | "Estúdio Exemplo" is a placeholder. Change it in `negocio.nome` |
 | Logo | No logo: the first letter of the name in a colored square |
-| Colors and fonts | Provisional palette (teal + terracotta) and system fonts |
+| Colors and fonts | Provisional palette (teal + terracotta); open-license Fraunces and Figtree fonts |
 | Services, prices and hours | Made up, for a generic beauty studio |
 | Phone / WhatsApp | `(00) 00000-0000` / `5500000000000`, invalid on purpose |
 | Email | `contato@estudio.example`, a domain reserved for examples |
@@ -152,6 +152,7 @@ contato.html          contact form + WhatsApp
 admin.html            bookings and messages (demo password)
 config.json           all editable content
 css/estilo.css        styles; colors and fonts as CSS variables
+fontes/               Fraunces and Figtree (SIL OFL license)
 js/nucleo.js          loads the config, applies the theme, builds header and footer
 js/agenda.js          availability rules
 js/armazenamento.js   stores bookings and messages in localStorage

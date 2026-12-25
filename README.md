@@ -59,7 +59,7 @@ frameworks e sem dependências, pensado para ser apresentado a clientes e adapta
 ## Resultado
 
 - **No ar** como demo no portfólio [Bit & Traço](https://any.bittracos.workers.dev/demos/agendamento/).
-- **Leve:** o site inteiro (HTML, CSS, JS, config e imagens) tem cerca de 120 KB sem compressão, sem fontes externas nem bibliotecas.
+- **Leve:** o site inteiro (HTML, CSS, JS, config e imagens) tem cerca de 180 KB sem compressão, dos quais 57 KB são as duas fontes, hospedadas no próprio projeto. Sem bibliotecas.
 - **Contraste WCAG AA conferido por script** (`ferramentas/contraste.js`) em textos, botões e bordas de campo, inclusive depois de trocar as cores no `config.json`.
 - **Regras da agenda testadas automaticamente:** sem horário no passado, domingo fechado, feriado fechado, atendimento dentro do expediente, pausa respeitada e horário ocupado bloqueado. As 6 telas são capturadas em 1280, 768 e 375 px, sem nenhum erro ou aviso no console.
 - **Acessível por teclado:** link "Pular para o conteúdo", calendário navegável com setas, Home/End e PageUp/PageDown, foco levado ao título de cada etapa, avisos para leitores de tela, áreas de toque de 44 px e respeito a "reduzir movimento".
@@ -132,7 +132,7 @@ Agenda e adequação à LGPD estão detalhados em **[PRODUCAO.md](PRODUCAO.md)**
 |---|---|
 | Nome do negócio | "Estúdio Exemplo" é placeholder. Troque em `negocio.nome` |
 | Logotipo | Não há logo: usa a inicial do nome num quadrado colorido |
-| Cores e fontes | Paleta provisória (verde-petróleo + terracota) e fontes do sistema |
+| Cores e fontes | Paleta provisória (verde-petróleo + terracota); fontes Fraunces e Figtree, de licença aberta |
 | Serviços, preços e horários | Inventados, de um estúdio de beleza genérico |
 | Telefone / WhatsApp | `(00) 00000-0000` / `5500000000000`, inválidos de propósito |
 | E-mail | `contato@estudio.example`, domínio reservado para exemplos |
@@ -152,6 +152,7 @@ contato.html          formulário de contato + WhatsApp
 admin.html            pedidos e mensagens (senha de demo)
 config.json           todo o conteúdo editável
 css/estilo.css        estilos; cores e fontes em variáveis CSS
+fontes/               Fraunces e Figtree (licença SIL OFL)
 js/nucleo.js          carrega o config, aplica o tema, monta cabeçalho e rodapé
 js/agenda.js          regras de horários livres
 js/armazenamento.js   salva pedidos e mensagens no localStorage

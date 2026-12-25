@@ -3,6 +3,7 @@
 // Sem dependências: só Node 22+ (WebSocket nativo).
 //
 // Uso: node ferramentas/capturas.mjs
+// Só uma parte (dá para rodar em paralelo): node ferramentas/capturas.mjs desktop|tablet|celular|verificacoes
 // Opcional: NAVEGADOR="C:\caminho\chrome.exe" node ferramentas/capturas.mjs
 
 import { spawn } from 'node:child_process';
@@ -13,8 +14,11 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SAIDA = path.join(RAIZ, 'capturas');
-const PORTA_SITE = 8765;
-const PORTA_DEPURACAO = 9333;
+const PARTES = ['desktop', 'tablet', 'celular', 'verificacoes'];
+const PARTE = process.argv[2];
+if (PARTE && !PARTES.includes(PARTE)) throw new Error(`Parte desconhecida: ${PARTE}. Use ${PARTES.join(', ')}.`);
+const PORTA_SITE = 8765 + PARTES.indexOf(PARTE) + 1;
+const PORTA_DEPURACAO = 9333 + PARTES.indexOf(PARTE) + 1;
 const BASE = `http://127.0.0.1:${PORTA_SITE}`;
 
 const CANDIDATOS = [
@@ -192,6 +196,7 @@ const ROTEIROS = [
 mkdirSync(SAIDA, { recursive: true });
 try {
   for (const tamanho of TAMANHOS) {
+    if (PARTE && !tamanho.nome.startsWith(PARTE)) continue;
     console.log(`\n${tamanho.nome}`);
     await enviar('Emulation.setDeviceMetricsOverride', {
       width: tamanho.width, height: tamanho.height, deviceScaleFactor: tamanho.deviceScaleFactor, mobile: tamanho.mobile,
@@ -211,6 +216,7 @@ try {
   }
 
   /* ---------- Verificações funcionais rápidas ---------- */
+  if (!PARTE || PARTE === 'verificacoes') {
   console.log('\nVerificações');
   paginaAtual = 'verificações';
   await enviar('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
@@ -244,6 +250,7 @@ try {
   })()`);
   for (const [teste, ok] of Object.entries(resultado)) console.log(`  ${ok ? '✓' : '✗'} ${teste}`);
   if (Object.values(resultado).some((v) => !v)) process.exitCode = 1;
+  }
 } finally {
   console.log(problemas.length ? `\nProblemas no console (${problemas.length}):\n- ${problemas.join('\n- ')}` : '\nNenhum erro ou aviso no console.');
   if (problemas.length) process.exitCode = 1;
